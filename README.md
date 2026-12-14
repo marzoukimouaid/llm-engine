@@ -8,7 +8,7 @@ The engine will reuse the Qwen3 model code from Hugging Face Transformers. The K
 
 ## Development
 
-Needs [uv](https://docs.astral.sh/uv/), which installs the right Python version and every dependency.
+Needs [uv](https://docs.astral.sh/uv/), which installs the right Python version and every dependency. This includes the CUDA build of PyTorch, so the first `uv sync` is a large download.
 
 ```bash
 uv sync

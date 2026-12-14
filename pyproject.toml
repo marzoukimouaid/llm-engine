@@ -7,7 +7,11 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Mouaid Marzouki" }]
 requires-python = ">=3.12,<3.13"
-dependencies = []
+# Exact pins: upgrading either one is a deliberate change.
+dependencies = [
+    "torch==2.15.0",
+    "transformers==5.27.1",
+]
 
 [dependency-groups]
 dev = [
@@ -16,6 +20,14 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
