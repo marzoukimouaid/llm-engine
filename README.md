@@ -19,7 +19,7 @@ uv run pyright
 uv run pytest
 ```
 
-Tests that need a GPU are skipped by default. Run them with `uv run pytest -m gpu`.
+Tests that need a GPU are skipped by default. Run them with `uv run pytest -m gpu`. The first run downloads [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) from Hugging Face.
 
 ## License
 
