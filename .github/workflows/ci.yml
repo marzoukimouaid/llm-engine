@@ -1,0 +1,45 @@
+# Every check must pass before merging to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Branch protection requires this job by name: renaming it blocks every merge.
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    env:
+      # Keep `uv run` from switching back to the default CUDA build of PyTorch.
+      UV_NO_SYNC: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      # setup-uv publishes no floating major tags; pin an exact release.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install with CPU PyTorch (fails if uv.lock is out of date)
+        run: uv sync --locked --no-group cu132 --group cpu
+
+      - name: Ruff lint
+        run: uv run ruff check
+
+      - name: Ruff format check
+        run: uv run ruff format --check
+
+      - name: Pyright
+        run: uv run pyright
+
+      - name: Pytest
+        run: uv run pytest
