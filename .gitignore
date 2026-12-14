@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets (tokens only in env vars / .env)
+.env
+.env.*
+!.env.example
+
+# Weights, datasets and raw benchmark outputs never go in git
+/data/
+checkpoints/
+outputs/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
