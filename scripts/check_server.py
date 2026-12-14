@@ -27,7 +27,12 @@ def main() -> None:
     )
     chat = call(
         f"{server}/v1/chat/completions",
-        {**settings, "messages": [{"role": "user", "content": question}]},
+        {
+            **settings,
+            "messages": [{"role": "user", "content": question}],
+            # Qwen3 thinks first by default, which would use up max_tokens before any answer.
+            "chat_template_kwargs": {"enable_thinking": False},
+        },
     )
 
     texts = {
