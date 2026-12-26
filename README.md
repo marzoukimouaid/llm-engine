@@ -21,6 +21,23 @@ uv run pytest
 
 Tests that need a GPU are skipped by default. Run them with `uv run pytest -m gpu`. The first run downloads [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) from Hugging Face.
 
+## Baseline engines
+
+vLLM and SGLang each serve the same pinned Qwen3-0.6B from an official Docker image. This needs Docker with access to an NVIDIA GPU, and the model already in the Hugging Face cache (the GPU tests above download it).
+
+Start one server:
+
+```bash
+uv run scripts/serve_vllm.py
+uv run scripts/serve_sglang.py
+```
+
+Then, from a second terminal, check that it answers:
+
+```bash
+uv run scripts/check_server.py
+```
+
 ## License
 
 [Apache-2.0](LICENSE)
